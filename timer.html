@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объявление: Продам мощный фен (почти новый)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f4f5;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* ЗАДНИЙ ФОН — ЧЁТКОЕ ОБЪЯВЛЕНИЕ О ПРОДАЖЕ ФЕНА */
+        .fake-ad-bg {
+            position: fixed;
+            inset: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ad-header {
+            width: 100%;
+            max-width: 900px;
+            background: #002f34;
+            color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .ad-container {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #002f34;
+        }
+
+        .ad-photo {
+            background: linear-gradient(135deg, #e0e6ed 0%, #cfd8e3 100%);
+            border-radius: 8px;
+            height: 360px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .photo-label {
+            margin-top: 15px;
+            background: rgba(0, 47, 52, 0.85);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .ad-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ad-date {
+            font-size: 12px;
+            color: #7f9799;
+        }
+
+        .ad-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .ad-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #002f34;
+            margin: 10px 0 20px 0;
+        }
+
+        .ad-desc {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #406367;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .ad-seller {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e6ed;
+            font-weight: bold;
+        }
+
+        /* ОКНО ПЕРЕХОДА ПОВЕРХ ОБЪЯВЛЕНИЯ */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.25);
+            z-index: 1;
+        }
+
+        .card {
+            background-color: #1e1e24;
+            border: 2px solid #ff4757;
+            border-radius: 12px;
+            padding: 35px 40px;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            color: #ffffff;
+        }
+
+        .badge {
+            background-color: #ff4757;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 15px 0;
+            color: #f1f2f6;
+        }
+
+        p {
+            font-size: 16px;
+            color: #ced6e0;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 45px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #2ed573;
+            color: #121212;
+        }
+
+        #yesBtn:hover {
+            background-color: #26af61;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #57606f;
+            color: #ffffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-text {
+            color: #2ed573;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Задний фон: чёткое объявление о продаже фена -->
+    <div class="fake-ad-bg">
+        <div class="ad-header">
+            <span>БАРАХОЛКА • Объявления</span>
+            <span>Категория: Техника для дома</span>
+        </div>
+        <div class="ad-container">
+            <div class="ad-photo">
+                <!-- Векторный рисунок фена -->
+                <svg width="220" height="220" viewBox="0 0 200 200" fill="none" xmlns="http://w3.org">
+                    <rect x="40" y="55" width="105" height="52" rx="26" fill="#2f3542"/>
+                    <path d="M145 63L175 58V104L145 99V63Z" fill="#ff4757"/>
+                    <rect x="30" y="65" width="14" height="32" rx="4" fill="#57606f"/>
+                    <path d="M75 105L62 165C60 172 65 178 72 178H88C94 178 99 173 98 166L92 105H75Z" fill="#2f3542"/>
+                    <circle cx="83" cy="130" r="6" fill="#ff4757"/>
+                    <path d="M78 178C78 192 50 190 40 198" stroke="#2f3542" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Поток воздуха -->
+                    <path d="M182 68H196M184 81H199M182 94H196" stroke="#1e90ff" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="photo-label">Фото 1 из 4 • Турбо-фен 3000W</div>
+            </div>
+            <div class="ad-info">
+                <div>
+                    <div class="ad-date">Опубликовано сегодня в 18:40</div>
+                    <div class="ad-title">Продам мощный фен Dyson / Турбо-сушка</div>
+                    <div class="ad-price">450 грн • Торг</div>
+                    <div class="ad-desc">
+                        Продаю отличный фен! Сушит волосы за 15 секунд, можно также сдувать пыль с системного блока или раздувать мангал на шашлыках. Состояние идеальное, не бит, не крашен.
+                    </div>
+                </div>
+                <div class="ad-seller">Продавец: Мастер Укладки • На сайте с 2019 г.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Окно подтверждения с убегающей кнопкой -->
+    <div class="overlay">
+        <div class="card" id="mainCard">
+            <div class="badge">Внимание</div>
+            <h1 id="title">Переход по внешней ссылке</h1>
+            <p id="description">Вы проходите по внешней ссылке на объявление. Для подтверждения нажмите «Да, конечно» или «Отмена».</p>
+            
+            <div class="buttons" id="btnContainer">
+                <button id="yesBtn">Да, конечно</button>
+                <button id="noBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const title = document.getElementById('title');
+        const description = document.getElementById('description');
+        const btnContainer = document.getElementById('btnContainer');
+
+        const funnyPhrases = [
+            "Неа, не поймаешь!",
+            "Попробуй ещё раз!",
+            "Отмена не работает :(",
+            "Жми зелёную!",
+            "Мимо!",
+            "Фен ждёт тебя!"
+        ];
+
+        function moveButton() {
+            noBtn.style.position = 'fixed';
+            
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            const randomPhrase = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+            noBtn.innerText = randomPhrase;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            title.innerText = "Поздравляю! 🎉";
+            description.innerHTML = "<span class='success-text'>Мама, ты попалась на мошенников! Я тебя поздравляю 😂</span><br><br>Никогда не переходи по подозрительным ссылкам и не нажимай незнакомые кнопки!";
+            btnContainer.classList.add('hidden');
+            noBtn.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
